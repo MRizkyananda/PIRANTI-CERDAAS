@@ -19,6 +19,7 @@ Thumbs.db
 
 # Dependencies & Build outputs
 node_modules/
+.expo/
 dist/
 build/
 .supabase/
