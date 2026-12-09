@@ -1,12 +1,11 @@
 # PIRANTI-CERDAAS — Smart-PettyCash
 
-Proyek sistem celengan pintar berbasis Internet of Things (IoT) menggunakan **ESP32 DevKit V1**, sensor warna **TCS3200**, sensor **Infrared**, **LCD 16x2 I2C**, dan aplikasi mobile **React Native (Expo)** serta web monitoring **Smart-PettyCash** berbasis **Supabase**.
+Proyek sistem celengan pintar berbasis Internet of Things (IoT) menggunakan **ESP32 DevKit V1**, sensor warna **TCS3200**, sensor **Infrared**, **LCD 16x2 I2C**, dan aplikasi mobile **React Native (Expo)** yang terintegrasi dengan **Supabase**.
 
 ## Status Pengembangan
 
 - [x] **Tahap 1:** Perencanaan sistem, arsitektur, wiring, dan struktur proyek
-- [x] **Tahap 2A:** Frontend Web Responsif (Mode `DEMO` — HTML5, CSS3, JS, Chart.js)
-- [x] **Tahap 2B:** Aplikasi Mobile React Native Expo (Mode `DEMO` — Expo SDK 58, React Navigation, SVG Charts, AsyncStorage)
+- [x] **Tahap 2:** Aplikasi Mobile React Native Expo (Mode `DEMO` — Expo SDK 58, React Navigation, SVG Charts, AsyncStorage)
 - [ ] **Tahap 3:** Setup Database Supabase (PostgreSQL, Migrations, RLS)
 - [ ] **Tahap 4:** Integrasi Aplikasi Mobile, Edge Functions, dan Supabase Realtime
 - [ ] **Tahap 5:** Firmware ESP32, kalibrasi TCS3200, dan integrasi hardware
@@ -20,15 +19,14 @@ PIRANTI-CERDAAS/
 ├── .gitignore
 ├── README.md
 └── smart-pettycash/
-    ├── mobile/                 # Aplikasi Mobile Utama (React Native Expo)
-    │   ├── App.js
-    │   ├── app.json
-    │   └── src/
-    │       ├── components/     # DemoBanner, StatusBadge, SVG Charts
-    │       ├── data/           # demoStore.js (AsyncStorage DEMO Tahap 2)
-    │       ├── screens/        # Dashboard, Transactions, Statistics, Devices, Settings
-    │       └── theme/          # Palet warna Navy & Light Blue
-    └── frontend/               # Referensi UI Web Responsif (dipertahankan)
+    └── mobile/                 # Aplikasi Mobile (React Native Expo)
+        ├── App.js
+        ├── app.json
+        └── src/
+            ├── components/     # DemoBanner, StatusBadge, SVG Charts
+            ├── data/           # demoStore.js (AsyncStorage DEMO Tahap 2)
+            ├── screens/        # Dashboard, Transactions, Statistics, Devices, Settings
+            └── theme/          # Palet warna Navy & Light Blue
 ```
 
 ## Cara Menjalankan Aplikasi Mobile (Windows + Expo Go)
