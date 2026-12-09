@@ -1,0 +1,24 @@
+# Environment & Secrets
+.env
+.env.*
+*.local
+
+# Firmware sensitive configuration (WiFi credentials & device tokens)
+smart-pettycash/firmware/**/config.h
+firmware/**/config.h
+
+# Frontend local Supabase configuration
+smart-pettycash/frontend/js/config.js
+frontend/js/config.js
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# Dependencies & Build outputs
+node_modules/
+dist/
+build/
+.supabase/

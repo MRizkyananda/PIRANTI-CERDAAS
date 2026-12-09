@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riwayat Transaksi — Smart-PettyCash</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <div class="demo-banner">
+        <div class="demo-banner-left">
+          <span class="demo-pill">Mode DEMO</span>
+          <span>Data riwayat transaksi di bawah adalah simulasi lokal.</span>
+        </div>
+        <span class="mono" id="tx-total-badge">0 Transaksi</span>
+      </div>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Buka Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h2 class="page-title">Riwayat Transaksi</h2>
+            <p class="page-subtitle">Daftar lengkap transaksi uang masuk, penyesuaian saldo, dan deteksi gagal</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" id="btn-reset-filters">
+            <i data-lucide="rotate-ccw"></i>
+            <span>Reset Filter</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="card">
+          <div class="filter-bar">
+            <div class="form-group">
+              <label class="form-label" for="search-input">Pencarian</label>
+              <div class="input-icon-wrap">
+                <i data-lucide="search"></i>
+                <input type="text" id="search-input" class="input" placeholder="Cari ID, nominal, atau status..." />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="date-from">Dari Tanggal</label>
+              <input type="date" id="date-from" class="input" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="date-to">Sampai Tanggal</label>
+              <input type="date" id="date-to" class="input" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="nominal-filter">Filter Nominal</label>
+              <select id="nominal-filter" class="select">
+                <option value="all">Semua Nominal</option>
+                <option value="2000">Rp2.000</option>
+                <option value="5000">Rp5.000</option>
+                <option value="10000">Rp10.000</option>
+                <option value="20000">Rp20.000</option>
+                <option value="50000">Rp50.000</option>
+                <option value="100000">Rp100.000</option>
+                <option value="0">Rp0 (Unknown)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sort-order">Urutan</label>
+              <select id="sort-order" class="select">
+                <option value="desc">Terbaru ke Terlama</option>
+                <option value="asc">Terlama ke Terbaru</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Transaksi</th>
+                  <th>Tanggal</th>
+                  <th>Waktu</th>
+                  <th>Nominal Uang</th>
+                  <th>Jenis Transaksi</th>
+                  <th>Status Transaksi</th>
+                  <th>Saldo Setelah</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination" id="pagination-bar"></div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav"></nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/transactions.js"></script>
+</body>
+</html>

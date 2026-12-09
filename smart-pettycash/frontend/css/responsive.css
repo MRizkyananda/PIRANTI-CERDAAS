@@ -1,0 +1,128 @@
+/* Tablet & Small Laptop (<= 1120px) */
+@media (max-width: 1120px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-dashboard-main {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet Portrait (<= 960px): Collapsible Drawer Sidebar */
+@media (max-width: 960px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .menu-toggle-btn {
+    display: inline-flex;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Smartphone (<= 680px): Bottom Navigation & Single Column Layout */
+@media (max-width: 680px) {
+  .demo-banner {
+    padding: 8px 16px;
+    font-size: 0.75rem;
+  }
+
+  .topbar {
+    padding: 14px 16px;
+  }
+
+  .page-title {
+    font-size: 1.15rem;
+  }
+
+  .page-content {
+    padding: 16px 16px 92px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .last-sync-chip {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+  }
+
+  .chart-box {
+    height: 240px;
+  }
+
+  .toast-container {
+    right: 14px;
+    left: 14px;
+    bottom: 78px;
+  }
+
+  .toast {
+    max-width: none;
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--navy-950);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 6px 4px env(safe-area-inset-bottom, 6px);
+    z-index: 45;
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    color: #94a3b8;
+    font-size: 0.66rem;
+    font-weight: 600;
+    border-radius: 8px;
+  }
+
+  .mobile-nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-nav-item.active {
+    color: var(--sky-400);
+    background: rgba(56, 189, 248, 0.12);
+  }
+}

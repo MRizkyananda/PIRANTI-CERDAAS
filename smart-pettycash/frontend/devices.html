@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Perangkat IoT — Smart-PettyCash</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <div class="demo-banner">
+        <div class="demo-banner-left">
+          <span class="demo-pill">Mode DEMO</span>
+          <span>Aturan timeout aktif: perangkat otomatis berstatus OFFLINE jika tidak ada heartbeat &gt; 60 detik.</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-secondary btn-sm" id="btn-sim-heartbeat">
+            <i data-lucide="radio"></i>
+            <span>Kirim Heartbeat (DEMO)</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btn-toggle-offline">
+            <i data-lucide="wifi-off"></i>
+            <span>Uji Mode Offline</span>
+          </button>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Buka Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h2 class="page-title">Monitoring Perangkat IoT</h2>
+            <p class="page-subtitle">Status koneksi ESP32, kualitas sinyal WiFi, kesehatan sensor, dan log perangkat</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="grid grid-3">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" id="dev-name">Memuat...</h3>
+                <p class="card-desc mono" id="dev-id">-</p>
+              </div>
+              <span class="badge" id="dev-online-badge">-</span>
+            </div>
+            <div class="spec-list" id="dev-core-specs"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Koneksi &amp; Komunikasi</h3>
+                <p class="card-desc">Batas waktu offline: 60 detik</p>
+              </div>
+              <div class="kpi-icon"><i data-lucide="wifi"></i></div>
+            </div>
+            <div class="spec-list" id="dev-network-specs"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Status Modul Sensor</h3>
+                <p class="card-desc">Kondisi perangkat keras terpasang</p>
+              </div>
+              <div class="kpi-icon emerald"><i data-lucide="cpu"></i></div>
+            </div>
+            <div class="spec-list" id="dev-sensor-specs"></div>
+          </article>
+        </section>
+
+        <section class="card section-spacer">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Log Aktivitas Perangkat (device_logs DEMO)</h3>
+              <p class="card-desc">Catatan heartbeat, transaksi masuk, penolakan UNKNOWN, dan reset saldo</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Log</th>
+                  <th>Waktu</th>
+                  <th>Device ID</th>
+                  <th>Jenis Event</th>
+                  <th>Pesan</th>
+                </tr>
+              </thead>
+              <tbody id="device-logs-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav"></nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/devices.js"></script>
+</body>
+</html>
